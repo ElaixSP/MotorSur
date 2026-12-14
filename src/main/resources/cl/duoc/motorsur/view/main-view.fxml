@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.motorsur.controller.MainController"
+      styleClass="raiz" prefWidth="1040" prefHeight="640">
+
+    <!-- Encabezado -->
+    <HBox styleClass="encabezado" alignment="CENTER_LEFT" spacing="12">
+        <Label text="MotorSur" styleClass="titulo"/>
+        <Label text="Taller mecánico · Vehículos en servicio" styleClass="subtitulo"/>
+    </HBox>
+
+    <VBox spacing="12" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="14" right="16" bottom="12" left="16"/>
+        </padding>
+
+        <!-- Barra de búsqueda, filtro y acciones -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="txtBuscar" promptText="Buscar por patente, RUT, nombre o teléfono del propietario"
+                       HBox.hgrow="ALWAYS"/>
+            <Label text="Tipo"/>
+            <ComboBox fx:id="cbFiltroTipo" prefWidth="140"/>
+            <Region prefWidth="8"/>
+            <Button fx:id="btnNuevo" text="Nuevo vehículo" styleClass="boton-principal" onAction="#onNuevo"/>
+            <Button fx:id="btnEditar" text="Editar" onAction="#onEditar"/>
+            <Button fx:id="btnEliminar" text="Eliminar" styleClass="boton-peligro" onAction="#onEliminar"/>
+        </HBox>
+
+        <!-- Tabla -->
+        <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colPatente" text="Patente" prefWidth="90"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110"/>
+                <TableColumn fx:id="colVehiculo" text="Vehículo" prefWidth="180"/>
+                <TableColumn fx:id="colPropietario" text="Propietario" prefWidth="250"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+                <TableColumn fx:id="colCosto" text="Costo estimado" prefWidth="150"/>
+            </columns>
+        </TableView>
+
+        <Label fx:id="lblDetalle" styleClass="detalle" maxWidth="Infinity" wrapText="true"/>
+
+        <!-- Indicadores permanentes -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label fx:id="lblTotalVehiculos" styleClass="indicador"/>
+            <Label fx:id="lblSumaCostos" styleClass="indicador"/>
+        </HBox>
+
+        <!-- Área de mensajes -->
+        <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+    </VBox>
+</VBox>

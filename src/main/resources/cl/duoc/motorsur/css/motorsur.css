@@ -1,0 +1,133 @@
+/* Hoja de estilos de MotorSur: tema de taller mecánico (acero oscuro + naranja). */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -ms-acero: #1f2a37;
+    -ms-naranja: #e8590c;
+    -ms-naranja-oscuro: #c2410c;
+}
+
+.raiz {
+    -fx-background-color: #f4f5f7;
+}
+
+.encabezado {
+    -fx-background-color: -ms-acero;
+    -fx-padding: 12 18 12 18;
+    -fx-border-color: -ms-naranja;
+    -fx-border-width: 0 0 3 0;
+}
+
+.titulo {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+}
+
+.seccion {
+    -fx-font-weight: bold;
+    -fx-text-fill: -ms-acero;
+}
+
+.button {
+    -fx-background-color: #e2e8f0;
+    -fx-text-fill: -ms-acero;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #cbd5e1;
+}
+
+.boton-principal {
+    -fx-background-color: -ms-naranja;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.boton-principal:hover {
+    -fx-background-color: -ms-naranja-oscuro;
+}
+
+.boton-peligro {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #991b1b;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: #fecaca;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: -ms-naranja;
+    -fx-border-radius: 3;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -ms-acero;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: -ms-acero;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Requisito I2: cada estado tiene su propio color de fila */
+.table-row-cell.estado-recibido  { -fx-background-color: #dbeafe; }
+.table-row-cell.estado-reparacion { -fx-background-color: #fef3c7; }
+.table-row-cell.estado-listo     { -fx-background-color: #dcfce7; }
+.table-row-cell.estado-entregado { -fx-background-color: #e5e7eb; -fx-text-fill: #6b7280; }
+
+.table-row-cell:selected {
+    -fx-background-color: -ms-naranja;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+.detalle {
+    -fx-text-fill: #475569;
+    -fx-font-style: italic;
+}
+
+/* Requisito I4: indicadores permanentes */
+.indicador {
+    -fx-background-color: -ms-acero;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 14;
+}
+
+.mensaje-exito {
+    -fx-padding: 8 10 8 10;
+    -fx-background-color: #ecfdf5;
+    -fx-border-color: #6ee7b7;
+    -fx-text-fill: #065f46;
+}
+
+.mensaje-info {
+    -fx-padding: 8 10 8 10;
+    -fx-background-color: #eff6ff;
+    -fx-border-color: #93c5fd;
+    -fx-text-fill: #1e3a8a;
+}
+
+.mensaje-error {
+    -fx-padding: 8 10 8 10;
+    -fx-background-color: #fef2f2;
+    -fx-border-color: #fca5a5;
+    -fx-text-fill: #991b1b;
+}
